@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de productos </title>
+    <link rel="stylesheet" href="../css/productos.css">
+</head>
+<body>
+    <div class="app">
+        <aside class="sidebar" id="sidebar">
+            <div class="logo-area">
+                <div class="logo-mark"><img class="logo" src="/public/img/Mc0ca8805505bb7b114f86b72422bcb651772201537156.jpg" alt="" ></div>
+                <div class="site-name">Inventory pro</div>
+            </div>
+            <nav class="side-nav">
+                <ul>
+                    <li><a href="dashboard.html">estadisticas</a></li>
+                    <li><a href="productos.html">Gestionar Productos <img height="20" width="20" src="/public/img/caja-de-carton.png" alt=""></a></li>
+                    <li><a href="ventas.html">Registrar Venta <img  height="20" width="20" src="/public/img/carrito-de-compras.png" alt=""></a></li>
+                     <li><a href="reportes.html">Ver Reporte<img  height="20" width="20" src="/public/img/carrito-de-compras.png" alt=""></a></li>
+                     <li><a href="scaner.html">scanner</a></li>
+                    </ul>
+            </nav>
+        </aside>
+        <div id="overlay" class="overlay"></div>
+
+        <main class="main-content">
+            <div class="topbar">
+                <div class="search-wrap">
+                    <button id="menu-toggle-btn" class="hamburger" title="Menu" aria-label="Abrir menú">☰</button>
+                    <input type="text" id="search" placeholder="🔍 Busque su producto especifico" autocomplete="off"> <!--profe el emoji de lupa litral lo busque en googlee no piense que es de los que da ia literal busque emoji lupa y sale el que puse de ahi lo saque solo eso profe-->
+                    
+                    <div id="panelResultados" class="panel-resultados-search"></div>
+                </div>
+                <!--para que verga es este a href hacie el login si estamos en la pantalla principal?-->
+                <a href="/login.html">
+                     <button class="profile-btn" title="Perfil">
+                    <img class="perfil" src="/public/img/usuario.png" alt="">
+                </button>
+                </a>
+            </div>
+
+
+
+<div class="container">
+    <h2>Registro de Productos</h2>
+    <form id="formProducto">
+        <input type="text" id="codigo" placeholder="Código del producto" required>
+        <input type="text" id="nombre" placeholder="Nombre del producto" required>
+        
+        <select id="categoria" required>
+            <option value="" disabled selected>Seleccione Categoría</option>
+            <option value="Electronica">Electrónica</option>
+            <option value="Ropa">Ropa</option>
+            <option value="Alimentos">Alimentos</option>
+            <option value="Otros">Otros</option>
+        </select>
+
+        <div style="display: flex; gap: 10px;">
+            <input type="number" id="stock_actual" placeholder="Stock Actual" required>
+            <input type="number" id="stock_minimo" placeholder="Stock Mínimo" required>
+        </div>
+
+        <div style="display: flex; gap: 10px;">
+            <input type="number" step="0.01" id="precio_compra" placeholder="Precio Compra" required>
+            <input type="number" step="0.01" id="precio_venta" placeholder="Precio Venta" required>
+        </div>
+
+        <button class="btn" type="submit">GUARDAR</button>
+    </form>
+
+    <div class="lista-productos">
+        <h3>Inventario Actual</h3>
+        <div id="listaContainer"></div>
+    </div>
+    
+    <br>
+    
+</div>
+
+<script src="/js/productos.js"></script>
+<script>
+        const btn = document.getElementById('menu-toggle-btn');
+        const sidebar = document.getElementById('sidebar');
+        const overlay = document.getElementById('overlay');
+
+        btn?.addEventListener('click', () => {
+            sidebar.classList.toggle('open');
+            overlay.classList.toggle('show');
+        });
+
+        overlay?.addEventListener('click', () => {
+            sidebar.classList.remove('open');
+            overlay.classList.remove('show');
+        });
+
+        window.addEventListener('resize', () => {
+            if (window.innerWidth > 800) {
+                sidebar.classList.remove('open');
+                overlay.classList.remove('show');
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>login</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="phone-container">
+    <img src="https://cdn-icons-png.flaticon.com/512/1170/1170678.png" class="logo" alt="Carrito">
+    <h2>Bienvenido por favor inicie sesión</h2>
+
+    <div class="inner-box">
+        
+        <form id="loginForm" method="post">
+            <input type="text" id="userInput" placeholder="Digite su nombre de usuario o correo" required>
+            <input type="password" id="passInput" placeholder="Digite su contraseña" required>
+             <select id="rolInput" required style="width: 90%; padding: 12px; margin: 10px 0; border: 2px solid black; border-radius: 25px; text-align: center;">
+            <option value="" disabled selected>Seleccione su Rol</option>
+            <option value="admin">Administrador</option>
+            <option value="vendedor1">Vendedor 1</option>
+            <option value="vendedor2">Vendedor 2</option>
+        </select>
+            
+            <button type="submit" class="btn-login">
+                INICIAR SESION <span>→</span>
+            </button>
+        </form>
+
+        <a href="#" class="register-link">NO TENGO CUENTA. QUIERO REGISTRARME!</a>
+
+        <div class="footer-info">
+            Para mayor información con atención al cliente al siguiente número telefónico<br>
+            <strong>+503 7777 8888</strong>
+        </div>
+    </div>
+</div>
+
+<script src="js/login.js"></script>
+</body>
+</html>

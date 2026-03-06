@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Reportes</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    
+   <link rel="stylesheet" href="../css/reportes.css">
+</head>
+<body>
+        <div class="app">
+        <aside class="sidebar" id="sidebar">
+            <div class="logo-area">
+                <div class="logo-mark"><img class="logo" src="/public/img/Mc0ca8805505bb7b114f86b72422bcb651772201537156.jpg" alt="" ></div>
+                <div class="site-name">Inventory pro</div>
+            </div>
+            <nav class="side-nav">
+                <ul>
+                    <li><a href="dashboard.html">estadisticas</a></li>
+                    <li><a href="productos.html">Gestionar Productos <img height="20" width="20" src="/public/img/caja-de-carton.png" alt=""></a></li>
+                    <li><a href="ventas.html">Registrar Venta <img  height="20" width="20" src="/public/img/carrito-de-compras.png" alt=""></a></li>
+                     <li><a href="reportes.html">Ver Reporte<img  height="20" width="20" src="/public/img/carrito-de-compras.png" alt=""></a></li>
+                     <li><a href="scaner.html">scanner</a></li>
+                    </ul>
+            </nav>
+        </aside>
+        <div id="overlay" class="overlay"></div>
+
+        <main class="main-content">
+            <div class="topbar">
+                <div class="search-wrap">
+                    <button id="menu-toggle-btn" class="hamburger" title="Menu" aria-label="Abrir menú">☰</button>
+                    <input type="text" id="search" placeholder="🔍 Busque su producto especifico" autocomplete="off"> <!--profe el emoji de lupa litral lo busque en googlee no piense que es de los que da ia literal busque emoji lupa y sale el que puse de ahi lo saque solo eso profe-->
+                    
+                    <div id="panelResultados" class="panel-resultados-search"></div>
+                </div>
+                <!--para que verga es este a href hacie el login si estamos en la pantalla principal?-->
+                <a href="/login.html">
+                     <button class="profile-btn" title="Perfil">
+                    <img class="perfil" src="/public/img/usuario.png" alt="">
+                </button>
+                </a>
+            </div>
+
+    <div class="report-container">
+        <div id="areaReporte">
+            <h1>Reporte general</h1>
+            <p id="fechaReporte"></p>
+            <hr>
+            <canvas id="graficaReporte"></canvas>
+            <div id="tablaResumen"></div>
+        </div>
+
+        <button class="btn-download" id="btnPDF">descargar en pdf</button>
+        <br><br>
+        
+    </div>
+
+    <script src="/js/reports.js"></script>
+     <script>
+        const btn = document.getElementById('menu-toggle-btn');
+        const sidebar = document.getElementById('sidebar');
+        const overlay = document.getElementById('overlay');
+
+        btn?.addEventListener('click', () => {
+            sidebar.classList.toggle('open');
+            overlay.classList.toggle('show');
+        });
+
+        overlay?.addEventListener('click', () => {
+            sidebar.classList.remove('open');
+            overlay.classList.remove('show');
+        });
+
+        window.addEventListener('resize', () => {
+            if (window.innerWidth > 800) {
+                sidebar.classList.remove('open');
+                overlay.classList.remove('show');
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,305 @@
+ /*
+   VARIABLES
+ */
+:root {
+  --celeste: #28a1da;
+  --celeste-light: #bfefff;
+  --blanco: #ffffff;
+  --anaranjado: #ff8a33;
+  --negro: #111111;
+  --gris-borde: rgba(0, 0, 0, 0.08);
+}
+
+/* 
+   RESET Y BASE
+ */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+
+body {
+    font-family: Arial;
+    text-align: center;
+    background: #f4f6f9;
+}
+
+
+#lector {
+    margin:auto;
+    width: 300px;
+   
+}
+
+.btn{
+    padding: 10px 20px;
+    margin: 10px;
+    border: none;
+    background: #28a1da;
+    color: white;
+    cursor: pointer;
+    border-radius: 25px;
+}
+
+.btn:hover{
+    background: #0e5f84;
+}
+
+.app {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* 
+   SIDEBAR
+ */
+.sidebar {
+  width: 240px;
+  background: var(--blanco);
+  padding: 20px 14px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 4px 0 12px rgba(0, 0, 0, 0.08);
+  transition: all 0.3s ease;
+}
+
+.panel-resultados-search{
+  display: none; 
+  position: absolute; 
+  top: 50px; 
+  left: 0;
+  width: 100%; 
+  background: rgb(255, 237, 237);
+ border: 2px solid black;
+  border-radius: 10px;
+  z-index: 100;
+  max-height: 250px; 
+  overflow-y: auto;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+/* Logo */
+.logo-area {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 25px;
+}
+
+.logo{
+    border-radius: 50%;
+    height: 47px;
+    width: 47px;
+}
+.logo-mark {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: var(--anaranjado);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--blanco);
+  font-weight: bold;
+  font-size: 1.2rem;
+}
+
+.site-name {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--celeste);
+}
+
+/* Navegación */
+.side-nav ul {
+  list-style: none;
+}
+
+.side-nav li + li {
+  margin-top: 8px;
+}
+.side-nav li {
+  border-bottom: 2px solid var(--gris-borde);
+}
+
+.side-nav li:last-child {
+  border-bottom: none;
+}
+
+.side-nav a {
+  display: block;
+  padding: 12px 14px;
+  border-radius: 10px;
+  text-decoration: none;
+  font-weight: 600;
+  color: var(--celeste);
+  transition: all 0.2s ease;
+}
+
+.side-nav a:hover {
+  background: rgba(71, 131, 220, 0.4);
+  transform: translateX(4px);
+}
+
+/* Sidebar colapsado */
+.sidebar.collapsed {
+  width: 72px;
+}
+
+.sidebar.collapsed .site-name {
+  display: none;
+}
+.sidebar.collapsed ~ .main-content .topbar {
+  left: 72px;
+}
+.sidebar.collapsed .side-nav a {
+  text-align: center;
+  padding-left: 0;
+}
+
+/* 
+   CONTENIDO PRINCIPAL
+*/
+.main-content {
+  flex: 1;
+  padding: 80px 30px 30px 30px; /* 50px topbar + espacio extra */
+}
+
+/* Topbar */
+
+.topbar {
+  position: fixed;
+  top: 0;
+  left: 240px; /* mismo ancho que sidebar */
+  right: 0;
+  height: 50px;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 20px;
+
+  background-color: var(--blanco);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  z-index: 800;
+}
+
+
+.search-wrap {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+#search {
+  flex: 1;
+  padding: 10px 14px;
+  border-radius: 20px;
+  border: 1px solid var(--gris-borde);
+  outline: none;
+  transition: 0.2s ease;
+  color: var(--celeste);
+}
+
+#search:focus {
+  border-color: var(--celeste);
+  box-shadow: 0 0 0 3px rgba(40, 161, 218, 0.2);
+}
+
+/* Botones */
+.hamburger {
+  display: none;
+  padding: 6px 10px;
+  font-size: 18px;
+  cursor: pointer;
+  border-radius: 8px;
+  background: transparent;
+}
+
+.perfil{
+
+    border-radius: 50%;
+    height: 30px;
+    width: 30px;
+}
+
+.profile-btn {
+  background: var(--blanco);
+  border: none;
+  border-radius: 50%;
+  padding: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.profile-btn:hover {
+  transform: scale(1.05);
+}
+
+/* Título */
+.titulo {
+  text-align: center;
+  margin-bottom: 20px;
+  font-size: 1.8rem;
+}
+
+/* Gráfica */
+.chart-area canvas {
+  width: 100%;
+  max-height: 420px;
+}
+
+/* 
+   OVERLAY
+ */
+.overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.35);
+  z-index: 900;
+}
+
+.overlay.show {
+  display: block;
+}
+
+/* 
+   RESPONSIVE
+ */
+@media (max-width: 800px) {
+
+  
+
+  .topbar {
+    left: 0;
+  }
+
+
+
+  .hamburger {
+    display: inline-block;
+  }
+
+  .sidebar {
+    position: fixed;
+    left: -260px;
+    top: 0;
+    height: 100%;
+    z-index: 1000;
+  }
+
+  .sidebar.open {
+    left: 0;
+  }
+
+  .main-content {
+    padding: 20px;
+  }
+}

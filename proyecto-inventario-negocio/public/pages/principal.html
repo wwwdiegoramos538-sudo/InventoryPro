@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width,initial-scale=1">
+        <title>Dashboard de Estadísticas</title>
+        <link rel="stylesheet" href="../css/dashboard.css">
+        
+        <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="app">
+        <aside class="sidebar" id="sidebar">
+            <div class="logo-area">
+                <div class="logo-mark"><img class="logo" src="/public/img/Mc0ca8805505bb7b114f86b72422bcb651772201537156.jpg" alt="" ></div>
+                <div class="site-name">Inventory pro</div>
+            </div>
+            <nav class="side-nav">
+                <ul>
+                    <li><a href="productos.html">Gestionar Productos <img height="20" width="20" src="/public/img/caja-de-carton.png" alt=""></a></li>
+                    <li><a href="ventas.html">Registrar Venta <img  height="20" width="20" src="/public/img/carrito-de-compras.png" alt=""></a></li>
+                     <li><a href="reportes.html">Ver Reporte<img  height="20" width="20" src="/public/img/carrito-de-compras.png" alt=""></a></li>
+                     <li><a href="scaner.html">scanner</a></li>
+                     <li><a href="dashboard.html">estadisticas|</a></li>
+                    </ul>
+            </nav>
+        </aside>
+        <div id="overlay" class="overlay"></div>
+
+        <main class="main-content">
+            <div class="topbar">
+                <div class="search-wrap">
+                    <button id="menu-toggle-btn" class="hamburger" title="Menu" aria-label="Abrir menú">☰</button>
+                    <input type="text" id="search" placeholder="🔍 Busque su producto especifico" autocomplete="off"> <!--profe el emoji de lupa litral lo busque en googlee no piense que es de los que da ia literal busque emoji lupa y sale el que puse de ahi lo saque solo eso profe-->
+                    
+                    <div id="panelResultados" class="panel-resultados-search"></div>
+                </div>
+                <!--para que verga es este a href hacie el login si estamos en la pantalla principal?-->
+                <a href="/login.html">
+                     <button class="profile-btn" title="Perfil">
+                    <img class="perfil" src="/public/img/usuario.png" alt="">
+                </button>
+                </a>
+            </div>
+
+            <h1 class="titulo">Resumen de Ventas</h1>
+
+            <section class="chart-area"><!DOCTYPE html>
+
+    <div class="container">
+
+    <div class="graficas-grid">
+        <div class="tarjeta">
+            <h3>Total Productos Vendidos</h3>
+            <canvas id="graficaTotal"></canvas>
+        </div>
+        <br>
+        <br>
+        <br>
+
+        <div class="tarjeta">
+            <h3>Top 2 más vendido</h3>
+            <canvas id="graficaTop2"></canvas>
+        </div>
+        <br>
+        <br>
+        <br>
+        <div class="tarjeta">
+            <h3>Productos menos vendidos</h3>
+            <canvas id="graficaBottom2"></canvas>
+        </div>
+    </div>
+</div>
+        </div>
+
+    </div> <!-- de donde salio tanto puto /div carajo-->
+
+                <canvas id="graficaVentas"></canvas>
+            </section>
+
+            <hr>
+        </main>
+    </div>
+
+    <script>
+        const btn = document.getElementById('menu-toggle-btn');
+        const sidebar = document.getElementById('sidebar');
+        const overlay = document.getElementById('overlay');
+
+        btn?.addEventListener('click', () => {
+            sidebar.classList.toggle('open');
+            overlay.classList.toggle('show');
+        });
+
+        overlay?.addEventListener('click', () => {
+            sidebar.classList.remove('open');
+            overlay.classList.remove('show');
+        });
+
+        window.addEventListener('resize', () => {
+            if (window.innerWidth > 800) {
+                sidebar.classList.remove('open');
+                overlay.classList.remove('show');
+            }
+        });
+    </script>
+
+    <script src="../js/dashboard.js"></script>
+</body>
+</html>

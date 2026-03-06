@@ -1,0 +1,79 @@
+body { 
+    background-color: #e0e0e0; 
+    font-family: sans-serif; 
+    display: flex; 
+    justify-content: center; 
+    align-items: center; 
+    height: 100vh; 
+    margin: 0; }  
+    
+    
+    .phone-container { 
+        background: #d9d9d9;
+         width: 320px; 
+         padding: 20px; 
+         border: 4px solid black; 
+         border-radius: 30px; 
+         text-align: center; 
+         position: relative; 
+        }
+        
+.inner-box { 
+    background: #f0f0f0;
+     border: 2px solid black; 
+     border-radius: 20px; 
+     padding: 20px; 
+     margin-top: 20px; 
+    }
+       
+.logo { 
+    width: 50px; 
+    margin-bottom: 10px; 
+}
+        
+h2 { 
+    color: #00aced; 
+    font-size: 18px; 
+    text-transform: uppercase; 
+
+}
+      
+input { 
+    width: 90%; 
+    padding: 12px; 
+    margin: 10px 0; 
+    border: 2px solid black; 
+    border-radius: 25px; 
+    text-align: center; 
+    font-size: 12px; 
+}
+        
+.btn-login {
+     width: 100%; 
+    padding: 12px;
+     background: white;
+      border: 2px solid black; 
+      border-radius: 25px;
+       color: #ff4d4d;
+        font-weight: bold;
+         cursor: pointer; 
+         display: flex; 
+         justify-content: center; 
+         align-items: center; 
+         gap: 10px;
+         }
+        
+.register-link { 
+    color: #b041b0;
+     font-weight: bold;
+      font-size: 12px; 
+      margin-top: 20px;
+       display: block; 
+       text-decoration: none;
+    }
+       
+.footer-info { 
+    font-size: 10px;
+    margin-top: 30px; 
+    color: #333; 
+}
